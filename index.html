@@ -3,10 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link  rel="stylesheet" href="style.css">
     <title>Rock Paper Scissors</title>
 </head>
 <body>
-    <h2>Please open the console.</h2>
+    <p class="top-message"><em>First to 5 wins!</em></p>
+    <div class="score-container">
+        <div class="scorecard"> 
+            <h1>HUMAN</h1>
+            <h1 class="human-score">0</h1>
+        </div>
+        <div class="scorecard">
+            <h1>COMPUTER</h1>
+            <h1 class="computer-score">0</h1>
+        </div>
+    </div>
+
+    <p class="label">Rock, Paper, or Scissors?</p>
+    <p class="choose-label"><em>Choose:</em></p>
+    <div class="button-container">
+        <button class="rock-button">Rock</button>
+        <button class="paper-button">Paper</button>
+        <button class="scissors-button">Scissors</button>
+    </div>
+    <script src="script.js"></script>
 </body>
-<script src="script.js"></script>
 </html>

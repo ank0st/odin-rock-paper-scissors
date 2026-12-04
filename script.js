@@ -60,11 +60,11 @@ function playGame(){
     }
 
     
-    for(let i=0; i<5; i++){
-        playRound(getHumanChoice(), getComputerChoice());
-    }
-    console.log("HUMAN: "+humanScore);
-    console.log("COMPUTER: "+computerScore);
+    // for(let i=0; i<5; i++){
+    //     playRound(getHumanChoice(), getComputerChoice());
+    // }
+    // console.log("HUMAN: "+humanScore);
+    // console.log("COMPUTER: "+computerScore);
 
 }
 
