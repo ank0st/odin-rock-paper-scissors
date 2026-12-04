@@ -15,56 +15,87 @@ function playGame(){
         return "scissors";
     }
 
-    function getHumanChoice(){
-        let choice = prompt("Rock, Paper, or Scissors?");
-        return choice;
-    }
-
     function playRound(humanChoice, computerChoice){
-        humanChoice = humanChoice.toLowerCase();
-        computerChoice = computerChoice.toLowerCase();
-
         if(humanChoice=="rock"){
             if(computerChoice=="rock"){
-                console.log("It's a tie! You both chose Rock!");
+                return "Computer chose Rock. It's a tie!";
             }else if(computerChoice=="paper"){
-                console.log("You lose! Paper beats Rock!");
                 computerScore+=1;
+                return "Computer chose Paper. You Lose!";
             }else if(computerChoice=="scissors"){
-                console.log("You win! Rock beats Scissors!");
                 humanScore+=1;
+                return "Computer chose Scissors. You Win!";
             }
         }
         if(humanChoice=="paper"){
             if(computerChoice=="rock"){
-                console.log("You win! Paper beats Rock!");
                 humanScore+=1;
+                return "Computer chose Rock. You Win!";
             }else if(computerChoice=="paper"){
-                console.log("It's a tie! You both chose Paper!");
+                return "Computer chose Paper. It's a tie!";
             }else if(computerChoice=="scissors"){
-                console.log("You lose! Scissors beats Paper!");
                 computerScore+=1;
+                return "Computer chose Scissors. You Lose!";
             }
         }
         if(humanChoice=="scissors"){
             if(computerChoice=="rock"){
-                console.log("You lose! Rock beats Scissors!");
                 computerScore+=1;
+                return "Computer chose Rock. You Lose!";
             }else if(computerChoice=="paper"){
-                console.log("You win! Scissors beats Paper!");
                 humanScore+=1;
+                return "Computer chose Paper. You Win!";
             }else if(computerChoice=="scissors"){
-                console.log("It's a tie! You both chose Scissors!");
+                return "Computer chose Scissors. It's a tie!";
             }
+        }
+        return "Invalid";
+    }
+    
+    const rockBtn = document.querySelector("#rock-button");
+    rockBtn.addEventListener("click", () => {
+        processMove("rock");
+    })
+
+    const paperBtn = document.querySelector("#paper-button");
+    paperBtn.addEventListener("click", () => {
+        processMove("paper");
+    })
+
+    const scissorsBtn = document.querySelector("#scissors-button");
+    scissorsBtn.addEventListener("click", () => {
+        processMove("scissors");
+    })
+
+    const humanScoreLabel = document.querySelector("#human-score");
+    const computerScoreLabel = document.querySelector("#computer-score");
+    const outputLabel = document.querySelector(".output-label")
+    function processMove(humanChoice){
+        outputLabel.textContent = playRound(humanChoice, getComputerChoice());
+        humanScoreLabel.textContent = humanScore;
+        computerScoreLabel.textContent = computerScore;
+        if(humanScore==5){
+            endGame(true);
+        }
+        if(computerScore==5){
+            endGame(false);
         }
     }
 
-    
-    // for(let i=0; i<5; i++){
-    //     playRound(getHumanChoice(), getComputerChoice());
-    // }
-    // console.log("HUMAN: "+humanScore);
-    // console.log("COMPUTER: "+computerScore);
+    const placeholderDiv = document.querySelector("#result-placeholder")
+    function endGame(isWinner){
+        const header1 = document.createElement("h1");
+        if(isWinner){
+            header1.setAttribute("style", "color: green; font-size: 80px");
+            header1.textContent = "VICTORY";
+        }else{
+            header1.setAttribute("style", "color: red; font-size: 80px");
+            header1.textContent = "DEFEAT";
+        }
+        placeholderDiv.appendChild(header1);
+        const buttonContainer = document.querySelector("#button-container")
+        buttonContainer.remove();
+    }
 
 }
 

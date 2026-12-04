@@ -8,24 +8,27 @@
 </head>
 <body>
     <p class="top-message"><em>First to 5 wins!</em></p>
+
     <div class="score-container">
         <div class="scorecard"> 
             <h1>HUMAN</h1>
-            <h1 class="human-score">0</h1>
+            <h1 id="human-score">0</h1>
         </div>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/70/Street_Fighter_VS_logo.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original">
         <div class="scorecard">
             <h1>COMPUTER</h1>
-            <h1 class="computer-score">0</h1>
+            <h1 id="computer-score">0</h1>
         </div>
     </div>
-
-    <p class="label">Rock, Paper, or Scissors?</p>
-    <p class="choose-label"><em>Choose:</em></p>
-    <div class="button-container">
-        <button class="rock-button">Rock</button>
-        <button class="paper-button">Paper</button>
-        <button class="scissors-button">Scissors</button>
+    <p class="output-label">Rock, Paper, or Scissors?</p>
+    <div id="button-container">
+        <button id="rock-button">Rock</button>
+        <button id="paper-button">Paper</button>
+        <button id="scissors-button">Scissors</button>
     </div>
+
+    <div id="result-placeholder"></div>
+    
     <script src="script.js"></script>
 </body>
 </html>
